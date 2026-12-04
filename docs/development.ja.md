@@ -61,6 +61,15 @@ MulmoClaude でも使うなら、`artifacts/` の下の PDF が開くことと�
 3. CI と、レビューの bot（CodeRabbit）の指摘を確かめる。
 4. マージする。
 
+## セキュリティ
+
+GitHub の公開リポジトリに無料で付くセキュリティ機能を使っています。
+
+- **コードの検査（CodeQL）**: TypeScript と GitHub Actions のワークフローを、main への push と main に向けたプルリクエストのたびに検査し、週1回も定期で検査します。長く push もプルリクエストも無いと、定期の検査は止まります。GitHub の標準の設定（default setup）で動かしているので、リポジトリにそのためのワークフローのファイルはありません。
+- **依存の脆弱性（Dependabot）**: 脆弱な依存を知らせ、直った版があれば更新のプルリクエストを作ります。
+- **秘密の値の検出**: GitHub が見分けられる種類の API キーなどを含む push を止めます。すべての秘密の値を止められるわけではないので、秘密の値はコミットしないでください（`.env` は `.gitignore` で外しています）。
+- **脆弱性の報告**: 脆弱性を見つけたら、Issue ではなく、リポジトリの Security タブの「Report a vulnerability」から非公開で知らせてください。詳しくは [SECURITY.ja.md](../SECURITY.ja.md) にあります。
+
 ## リリース
 
 `package.json` の `version` と同じ名前のタグ（例: `v0.1.0`）を push すると、GitHub Actions（`.github/workflows/release.yml`）が型チェック・lint・単体テスト・ビルド・ブラウザでの確認を通したうえで、`npm pack` で作った .tgz を1つ、同じ名前のリリースに付けます。利用者はこのリリースから入れます（`github:michiof/gui-chat-plugin-pdf#v0.1.0`）。
@@ -90,10 +99,11 @@ demo/               カードだけのページと、見本の PDF
 docs/               README のアニメーションと、この文書
 scripts/            README のアニメーションの台本
 .github/workflows/  CI（ci.yml）とリリース（release.yml）
+SECURITY.md         脆弱性の報告の仕方と対象
 AGENTS.md           AI のコーディングエージェント向けの約束
 CLAUDE.md           AGENTS.md を Claude Code に読み込ませる1行
 ```
 
 ## 文書の言語
 
-README と、この文書は、日本語版（`*.ja.md`）が正本で、英語版はその英訳です。直すときは日本語版を先に直し、英語版を合わせます。
+README、SECURITY、この文書は、日本語版（`*.ja.md`）が正本で、英語版はその英訳です。直すときは日本語版を先に直し、英語版を合わせます。

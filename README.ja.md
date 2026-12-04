@@ -79,7 +79,7 @@ MulmoClaude では `npx mulmoclaude@latest plugin add github:michiof/gui-chat-pl
 
 ## 開発者向け
 
-フォークして自由に直して使えます（このリポジトリへのプルリクエストは受け付けていません）。不具合の報告や要望は Issue で歓迎します。手順とファイル構成は、[docs/development.ja.md](docs/development.ja.md) にまとめています。
+フォークして自由に直して使えます（このリポジトリへのプルリクエストは受け付けていません）。不具合の報告や要望は Issue で歓迎します。脆弱性は Issue ではなく、Security タブの「Report a vulnerability」から非公開で知らせてください（[セキュリティポリシー](SECURITY.ja.md)）。手順とファイル構成は、[docs/development.ja.md](docs/development.ja.md) にまとめています。
 
 ## ライセンス
 
