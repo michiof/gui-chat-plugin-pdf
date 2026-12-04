@@ -65,9 +65,9 @@ If you use it in MulmoClaude too, also check that a PDF under `artifacts/` opens
 
 The repository uses the security features GitHub gives public repositories at no charge.
 
-- **Code scanning (CodeQL)**: scans the TypeScript and the GitHub Actions workflows on every push to main, every pull request, and once a week. It runs on GitHub's default setup, so there is no workflow file for it in the repository.
+- **Code scanning (CodeQL)**: scans the TypeScript and the GitHub Actions workflows on every push to main and every pull request to main, and once a week. The weekly scan stops after a long stretch with no pushes or pull requests. It runs on GitHub's default setup, so there is no workflow file for it in the repository.
 - **Vulnerable dependencies (Dependabot)**: reports a vulnerable dependency, and opens a pull request to update it when a fixed version exists.
-- **Secret scanning**: stops a push that contains an API key or another secret.
+- **Secret scanning**: stops a push that contains an API key or another secret of a kind GitHub recognizes. It cannot stop every secret, so do not commit secrets (`.env` is left out by `.gitignore`).
 - **Reporting a vulnerability**: if you find one, do not open an issue; report it privately with "Report a vulnerability" on the repository's Security tab. The details are in [SECURITY.md](../SECURITY.md).
 
 ## Releasing

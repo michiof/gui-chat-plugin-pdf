@@ -65,9 +65,9 @@ MulmoClaude でも使うなら、`artifacts/` の下の PDF が開くことと�
 
 GitHub の公開リポジトリに無料で付くセキュリティ機能を使っています。
 
-- **コードの検査（CodeQL）**: TypeScript と GitHub Actions のワークフローを、main への push、プルリクエスト、週1回の定期で検査します。GitHub の標準の設定（default setup）で動かしているので、リポジトリにそのためのワークフローのファイルはありません。
+- **コードの検査（CodeQL）**: TypeScript と GitHub Actions のワークフローを、main への push と main に向けたプルリクエストのたびに検査し、週1回も定期で検査します。長く push もプルリクエストも無いと、定期の検査は止まります。GitHub の標準の設定（default setup）で動かしているので、リポジトリにそのためのワークフローのファイルはありません。
 - **依存の脆弱性（Dependabot）**: 脆弱な依存を知らせ、直った版があれば更新のプルリクエストを作ります。
-- **秘密の値の検出**: API キーなどを含む push を止めます。
+- **秘密の値の検出**: GitHub が見分けられる種類の API キーなどを含む push を止めます。すべての秘密の値を止められるわけではないので、秘密の値はコミットしないでください（`.env` は `.gitignore` で外しています）。
 - **脆弱性の報告**: 脆弱性を見つけたら、Issue ではなく、リポジトリの Security タブの「Report a vulnerability」から非公開で知らせてください。詳しくは [SECURITY.ja.md](../SECURITY.ja.md) にあります。
 
 ## リリース
