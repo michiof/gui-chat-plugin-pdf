@@ -61,13 +61,15 @@ MulmoTerminal や MulmoClaude のワークスペースを丸ごと git で管理
 
 ## 導入方法
 
-MulmoTerminal では、設定 → モデルとサーバ → 入れたプラグイン を開き、「プラグインを足す」に `github:michiof/gui-chat-plugin-pdf#v0.1.0` と入れます。「確かめる」を押してから「入れる」を押してください。ターミナルから入れる場合は、次のコマンドを使います。
+MulmoTerminal では、設定 → モデルとサーバ → 入れたプラグイン を開き、「プラグインを足す」に `github:michiof/gui-chat-plugin-pdf` と入れます。「確かめる」を押してから「入れる」を押してください。ターミナルから入れる場合は、次のコマンドを使います。
 
 ```bash
-npx mulmoterminal@latest plugin add github:michiof/gui-chat-plugin-pdf#v0.1.0
+npx mulmoterminal@latest plugin add github:michiof/gui-chat-plugin-pdf
 ```
 
-MulmoClaude では `npx mulmoclaude@latest plugin add github:michiof/gui-chat-plugin-pdf#v0.1.0` を実行するか、設定 → インストール済みプラグイン から入れます。
+MulmoClaude では `npx mulmoclaude@latest plugin add github:michiof/gui-chat-plugin-pdf` を実行するか、設定 → インストール済みプラグイン から入れます。
+
+どれも最新のリリースが入ります。版を指定したいときは、`github:michiof/gui-chat-plugin-pdf#v0.1.0` のようにタグを付けます。
 
 ## 既知の制限
 

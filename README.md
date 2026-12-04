@@ -61,13 +61,15 @@ It makes no requests outside the host: PDF.js runs from the plugin's own files, 
 
 ## Install
 
-In MulmoTerminal, open Settings → Models & servers → Installed plugins and type `github:michiof/gui-chat-plugin-pdf#v0.1.0` under Add a plugin. Press Check, then Install. To install it from a terminal:
+In MulmoTerminal, open Settings → Models & servers → Installed plugins and type `github:michiof/gui-chat-plugin-pdf` under Add a plugin. Press Check, then Install. To install it from a terminal:
 
 ```bash
-npx mulmoterminal@latest plugin add github:michiof/gui-chat-plugin-pdf#v0.1.0
+npx mulmoterminal@latest plugin add github:michiof/gui-chat-plugin-pdf
 ```
 
-In MulmoClaude, run `npx mulmoclaude@latest plugin add github:michiof/gui-chat-plugin-pdf#v0.1.0`, or install it from Settings → Installed plugins.
+In MulmoClaude, run `npx mulmoclaude@latest plugin add github:michiof/gui-chat-plugin-pdf`, or install it from Settings → Installed plugins.
+
+These install the latest release. To install a particular version, add its tag: `github:michiof/gui-chat-plugin-pdf#v0.1.0`.
 
 ## Known limits
 
