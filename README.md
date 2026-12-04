@@ -77,7 +77,7 @@ These install the latest release. To install a particular version, add its tag: 
 - Text can be selected only where the PDF has text. On a scanned page, draw a box instead.
 - To stay small and work offline, the plugin does not ship PDF.js's character maps, standard fonts or WebAssembly decoders. So a PDF whose fonts are not embedded (common in Japanese and other CJK documents) may draw with substitute fonts or with some characters missing. JPEG 2000 images (found in some scans) may not draw either.
 - No search and no printing. What you send is not written into the PDF.
-- Tried in Chrome. Selecting text in Safari is not tried yet.
+- Tried in Chrome and Safari.
 
 ## For developers
 
