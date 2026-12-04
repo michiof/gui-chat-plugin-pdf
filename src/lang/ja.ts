@@ -1,0 +1,18 @@
+export default {
+  thumbnails: "ページの一覧",
+  previousPage: "前のページ",
+  nextPage: "次のページ",
+  pageNumber: "ページ番号",
+  zoomIn: "拡大",
+  zoomOut: "縮小",
+  fitWidth: "幅に合わせる",
+  comment: "指示や質問",
+  commentOnSelection: "選んだ箇所について指示や質問",
+  close: "閉じる",
+  send: "エージェントに送る",
+  loading: "読み込み中…",
+  notFound: "PDF が見つかりません。",
+  tooLarge: "この PDF は 64 MB を超えているため開けません。",
+  hostCannotOpen: "このホストでは artifacts/ の外の PDF は開けません。artifacts/ の下に置くと表示できます。",
+  loadFailed: "この PDF を開けませんでした。",
+};

@@ -1,0 +1,36 @@
+name: CI
+
+# Every push to main and every pull request: the same checks a release runs (release.yml), so a
+# tag never finds out first.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+      - run: yarn install --frozen-lockfile
+      - run: yarn typecheck
+      - run: yarn lint
+      - run: yarn test
+      - run: yarn build
+      # The browser checks open the built card on the demo page (e2e/, playwright.config.ts).
+      - run: npx playwright install --with-deps chromium
+      - run: yarn test:e2e

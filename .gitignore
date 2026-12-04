@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tgz
+.DS_Store
+test-results/
+playwright-report/
+# Secrets and local settings never go into git (an example file may).
+.env
+.env.*
+!.env.example

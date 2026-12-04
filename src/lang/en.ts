@@ -1,0 +1,18 @@
+export default {
+  thumbnails: "Page thumbnails",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  pageNumber: "Page number",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  fitWidth: "Fit to width",
+  comment: "Instructions or questions",
+  commentOnSelection: "Instructions or questions about the selection",
+  close: "Close",
+  send: "Send to the agent",
+  loading: "Loading…",
+  notFound: "The PDF was not found.",
+  tooLarge: "This PDF is larger than 64 MB, the most the card opens.",
+  hostCannotOpen: "This host can't open a PDF outside artifacts/. Put it under artifacts/ to show it.",
+  loadFailed: "Could not open this PDF.",
+};

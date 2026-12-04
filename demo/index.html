@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>presentPdf demo</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* MulmoTerminal's light theme tokens, which the card reads. */
+      :root {
+        --bg-base: #f4f6fb;
+        --bg-deep: #e8edf6;
+        --bg-panel: #ffffff;
+        --bg-subtle: #eef2fa;
+        --bg-input: #ffffff;
+        --bg-hover: #e2e9f6;
+        --bg-selected: #d6e4fb;
+        --bg-selected-hover: #c3d6f7;
+        --border: #d4dbe8;
+        --accent: #2563eb;
+        --accent-bg: #2563eb;
+        --accent-bg-hover: #1d4ed8;
+        --on-accent: #ffffff;
+        --text: #1b2430;
+        --text-secondary: #38445a;
+        --text-muted: #5d6b82;
+        --text-dim: #8492a8;
+        --err-text: #c0392b;
+      }
+      body {
+        margin: 0;
+        background: var(--bg-base);
+        color: var(--text);
+        font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+      }
+      /* As in MulmoTerminal: the conversation on the left, the Canvas on the right. */
+      aside {
+        flex: none;
+        width: 400px;
+      }
+      #card {
+        flex: 1;
+        min-width: 0;
+      }
+      aside h2 {
+        margin: 4px 0 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+      .sent {
+        margin: 0 0 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg-panel);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .sent:last-of-type {
+        animation: arrive 0.5s ease-out;
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <aside>
+        <h2>Sent to the agent</h2>
+        <div id="sent"></div>
+      </aside>
+      <div id="card"></div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
