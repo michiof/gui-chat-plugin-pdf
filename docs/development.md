@@ -61,6 +61,15 @@ If you use it in MulmoClaude too, also check that a PDF under `artifacts/` opens
 3. Look at CI and at the review bot's (CodeRabbit's) findings.
 4. Merge.
 
+## Security
+
+The repository uses the security features GitHub gives public repositories at no charge.
+
+- **Code scanning (CodeQL)**: scans the TypeScript and the GitHub Actions workflows on every push to main, every pull request, and once a week. It runs on GitHub's default setup, so there is no workflow file for it in the repository.
+- **Vulnerable dependencies (Dependabot)**: reports a vulnerable dependency, and opens a pull request to update it when a fixed version exists.
+- **Secret scanning**: stops a push that contains an API key or another secret.
+- **Reporting a vulnerability**: if you find one, do not open an issue; report it privately with "Report a vulnerability" on the repository's Security tab. The details are in [SECURITY.md](../SECURITY.md).
+
 ## Releasing
 
 Push a tag named after `version` in `package.json` (such as `v0.1.0`). GitHub Actions (`.github/workflows/release.yml`) runs the type check, lint, unit tests, build and browser checks, then attaches one .tgz made by `npm pack` to the release of the same name. Users install from that release (`github:michiof/gui-chat-plugin-pdf#v0.1.0`).
@@ -90,10 +99,11 @@ demo/               the card on its own page, with a sample PDF
 docs/               the README's animation, and this document
 scripts/            the script for the README's animation
 .github/workflows/  CI (ci.yml) and releases (release.yml)
+SECURITY.md         how to report a vulnerability, and what is in scope
 AGENTS.md           rules for AI coding agents
 CLAUDE.md           the one line that has Claude Code read AGENTS.md
 ```
 
 ## Languages of these documents
 
-The README and this document are written in Japanese first (`*.ja.md`); the English ones are translations. Change the Japanese one first, then bring the English one in line.
+The README, SECURITY and this document are written in Japanese first (`*.ja.md`); the English ones are translations. Change the Japanese one first, then bring the English one in line.

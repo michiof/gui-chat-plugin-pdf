@@ -21,8 +21,8 @@ and sends the agent an instruction or a question about it. Vue 3 + PDF.js, built
 
 ## Rules
 
-- **Documents are written in Japanese first.** README.ja.md and docs/development.ja.md are the
-  source; README.md and docs/development.md are their translations. Change the Japanese one, then
+- **Documents are written in Japanese first.** README.ja.md, SECURITY.ja.md and docs/development.ja.md
+  are the source; README.md, SECURITY.md and docs/development.md are their translations. Change the Japanese one, then
   translate. In Japanese paragraphs, no line breaks inside a paragraph (GitHub turns them into
   spaces between Japanese characters).
 - **Words.** In Japanese, "エージェント" (not "AI"), and "指示や質問" for what the user sends (not

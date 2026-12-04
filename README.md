@@ -79,7 +79,7 @@ In MulmoClaude, run `npx mulmoclaude@latest plugin add github:michiof/gui-chat-p
 
 ## For developers
 
-You are free to fork the plugin and change it (this repository does not take pull requests). Bug reports and requests are welcome as issues. How to build it, and what each file does, is in [docs/development.md](docs/development.md).
+You are free to fork the plugin and change it (this repository does not take pull requests). Bug reports and requests are welcome as issues. Report a vulnerability privately, with "Report a vulnerability" on the Security tab, not in an issue (see the [security policy](SECURITY.md)). How to build it, and what each file does, is in [docs/development.md](docs/development.md).
 
 ## License
 
