@@ -7,8 +7,9 @@ import { plugin } from "../dist/vue.js";
 import css from "../dist/style.css?inline";
 import pdfUrl from "./sample.pdf?url";
 
-// The card's height follows the viewport in the host; here it is fixed so recordings frame the same.
-const DEMO_CSS = ".pdf-body { height: 600px; }";
+// MulmoTerminal sets the Canvas's measured height as --canvas-card-h, and the card fills it; here it
+// is fixed, whatever the window, so recordings frame the same each time (600px under the 43px toolbar).
+const CANVAS_CARD_HEIGHT = "643px";
 
 async function sampleBase64(): Promise<string> {
   const bytes = new Uint8Array(await (await fetch(pdfUrl)).arrayBuffer());
@@ -27,9 +28,10 @@ function showSent(text: string): void {
 
 const host = document.getElementById("card");
 if (!host) throw new Error("no #card");
+host.style.setProperty("--canvas-card-h", CANVAS_CARD_HEIGHT);
 const shadow = host.attachShadow({ mode: "open" });
 const style = document.createElement("style");
-style.textContent = css + DEMO_CSS;
+style.textContent = css;
 shadow.appendChild(style);
 // The frame MulmoTerminal puts around an installed plugin's card.
 const mount = document.createElement("div");

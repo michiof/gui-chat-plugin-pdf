@@ -41,8 +41,11 @@ const card = computed(() => Result.safeParse(props.selectedResult).data?.data ??
 const { status, failure, doc, pageSizes, load } = usePdfDocument();
 const numPages = computed(() => pageSizes.value.length);
 
-/** The room around the pages and the thumbnails, in CSS pixels. The stylesheet reads it as --gap. */
+/** The room around the thumbnails, in CSS pixels. The stylesheet reads it as --gap. */
 const GAP = 12;
+/** The room between two pages, in CSS pixels; there is none around them, so a page fitted to the
+ *  width takes all of it. The stylesheet reads it as --page-gap. */
+const PAGE_GAP = 4;
 const ZOOM_STEP = 1.25;
 const MIN_SCALE = 0.25;
 const MAX_SCALE = 5;
@@ -61,7 +64,7 @@ const showThumbs = ref(false);
 
 const clampScale = (value: number) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, value));
 const widestPage = computed(() => Math.max(1, ...pageSizes.value.map((size) => size.width)));
-const fitScale = computed(() => clampScale((containerWidth.value - GAP * 2) / widestPage.value));
+const fitScale = computed(() => clampScale(containerWidth.value / widestPage.value));
 const scale = computed(() => (fit.value ? fitScale.value : zoom.value));
 
 function thumbScale(index: number): number {
@@ -142,7 +145,7 @@ function jumpTo(page: number): void {
   const target = Math.min(Math.max(1, page), numPages.value);
   const root = scroller.value;
   const el = pageEl(target - 1);
-  if (root && el) root.scrollTop = el.offsetTop - GAP;
+  if (root && el) root.scrollTop = el.offsetTop;
   updateCurrentPage();
 }
 
@@ -543,7 +546,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="cardEl" class="pdf-card" :style="{ '--gap': px(GAP) }">
+  <div ref="cardEl" class="pdf-card" :style="{ '--gap': px(GAP), '--page-gap': px(PAGE_GAP) }">
     <div class="pdf-toolbar">
       <button
         type="button"
@@ -715,6 +718,10 @@ onBeforeUnmount(() => {
 .pdf-card {
   display: flex;
   flex-direction: column;
+  /* The height of the Canvas, as MulmoTerminal measures it and gives its own cards, which fill it:
+     it is set on the Canvas, and custom properties reach into the card's shadow root. MulmoTerminal
+     gives an installed plugin no height of its own. A host without it leaves the card to the body's. */
+  height: var(--canvas-card-h, auto);
   font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text, #1b2430);
   background: var(--bg-panel, #ffffff);
@@ -792,7 +799,9 @@ onBeforeUnmount(() => {
 
 .pdf-body {
   display: flex;
-  height: min(75vh, 1000px);
+  /* Fills a card that has a height under the toolbar; in one that has none, it is this tall. */
+  flex: 1 1 min(75vh, 1000px);
+  min-height: 0;
 }
 .pdf-thumbs {
   position: relative;
@@ -848,7 +857,6 @@ onBeforeUnmount(() => {
   overflow: auto;
   /* Room kept for a scrollbar that comes and goes, so fitting the width does not flip between two widths. */
   scrollbar-gutter: stable;
-  padding: var(--gap);
   background: var(--bg-deep, #e8edf6);
   box-sizing: border-box;
 }

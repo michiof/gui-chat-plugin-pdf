@@ -39,6 +39,8 @@ There are three ways it is checked. The first two are automatic: CI (`.github/wo
 - while typing, or while drawing a box, only that page is redrawn
 - a press the browser takes over (pointercancel) leaves no box behind
 - right after zooming in, no page goes blank
+- the card is as tall as the Canvas height the host gives (`--canvas-card-h`); without it, the pages' part is 75% of the window's height (at most 1000px)
+- a page fitted to the width takes the whole width, with no room around it, and 4px to the next page
 - on a rotated page (`e2e/fixtures/rotated.pdf`), the text layer still lies over the page
 
 Run `yarn build` first. The first time, install the browser with `npx playwright install chromium`. The checks use a running `yarn demo` if there is one, and start one if not.
@@ -46,7 +48,7 @@ Run `yarn build` first. The first time, install the browser with `npx playwright
 **Checks in a real MulmoTerminal** are done by hand. They cannot run in CI, so before a release, check these:
 
 1. Install it into a workspace with the commands under "Build and install".
-2. Ask the agent to open a PDF outside the workspace by its absolute path, at page 2. The card opens at page 2.
+2. Ask the agent to open a PDF outside the workspace by its absolute path, at page 2. The card opens at page 2, filling the Canvas's height.
 3. Switch MulmoTerminal's language between Japanese and English. The card's labels switch too.
 4. Select text and send. What arrives carries the PDF's absolute path, the page and the selected text.
 5. Draw a box around the table and send. What arrives carries the box's position and the text inside it.

@@ -1,6 +1,7 @@
 // The card in a real browser, on the demo page: what the unit tests cannot see. Selecting text and
 // drawing a box, the messages they send, what redraws while typing and drawing, a touch the browser
-// takes over, zooming, and a page with /Rotate. The message's wording is tested in test/ too.
+// takes over, zooming, the card's height and the room around the pages, and a page with /Rotate.
+// The message's wording is tested in test/ too.
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
@@ -110,6 +111,46 @@ test.describe("the card on the demo page", () => {
 
   test.afterEach(() => {
     expect(card.logs, "warnings or errors on the page").toEqual([]);
+  });
+
+  test("the card is as tall as the host's --canvas-card-h, and follows it; without it, the body is min(75vh, 1000px)", async ({ page }) => {
+    const pdfCard = card.card.locator(".pdf-card");
+    const body = card.card.locator(".pdf-body");
+    const setHeight = (value: string | null) =>
+      page.evaluate((height) => {
+        const host = document.getElementById("card");
+        if (height === null) host?.style.removeProperty("--canvas-card-h");
+        else host?.style.setProperty("--canvas-card-h", height);
+      }, value);
+    const fillsCard = async () => {
+      const [outer, inner] = [await boxOf(pdfCard), await boxOf(body)];
+      return Math.abs(outer.y + outer.height - (inner.y + inner.height));
+    };
+
+    expect((await boxOf(pdfCard)).height).toBeCloseTo(643, 0);
+    expect(await fillsCard()).toBeLessThan(0.5);
+    // MulmoTerminal writes a new height when the Canvas is resized.
+    await setHeight("500px");
+    await expect.poll(async () => (await boxOf(pdfCard)).height).toBeCloseTo(500, 0);
+    expect(await fillsCard()).toBeLessThan(0.5);
+    // A host that sets no height.
+    await setHeight(null);
+    const viewport = page.viewportSize();
+    if (!viewport) throw new Error("no viewport");
+    await expect.poll(async () => (await boxOf(body)).height).toBeCloseTo(Math.min(viewport.height * 0.75, 1000), 0);
+  });
+
+  test("fitted to the width, a page takes the whole width, with no room above it and 4px to the next", async () => {
+    const scroller = card.card.locator(".pdf-scroller");
+    const area = await scroller.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: el.clientWidth };
+    });
+    const [first, second] = [await boxOf(card.first), await boxOf(card.card.locator(".pdf-page").nth(1))];
+    expect(Math.abs(first.x - area.x)).toBeLessThan(1);
+    expect(Math.abs(first.width - area.width)).toBeLessThan(1);
+    expect(Math.abs(first.y - area.y)).toBeLessThan(1);
+    expect(second.y - (first.y + first.height)).toBeCloseTo(4, 0);
   });
 
   test("a plain click on a page opens nothing", async ({ page }) => {
