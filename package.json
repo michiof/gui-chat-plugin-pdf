@@ -1,6 +1,6 @@
 {
   "name": "gui-chat-plugin-pdf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "presentPdf — show a PDF as a card on the Canvas of MulmoTerminal and MulmoClaude (a gui-chat-protocol plugin).",
   "repository": {
     "type": "git",
