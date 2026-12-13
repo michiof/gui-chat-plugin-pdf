@@ -56,9 +56,11 @@ function boxStyle(area: Area): Record<string, string> {
   --scale-round-x: 1px;
   --scale-round-y: 1px;
   position: relative;
-  margin: 0 auto var(--gap, 12px);
+  margin: 0 auto var(--page-gap, 4px);
   background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.pdf-page:last-child {
+  margin-bottom: 0;
 }
 .pdf-page > canvas {
   display: block;
